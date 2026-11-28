@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Question Palette shapes */
+.palette-btn {
+  @apply w-8 h-8 text-xs font-semibold rounded flex items-center justify-center transition-all duration-150;
+}
+.palette-btn.not-visited {
+  @apply bg-slate-200 text-slate-700 hover:bg-slate-300;
+}
+.palette-btn.not-answered {
+  @apply bg-red-500 text-white hover:bg-red-600;
+  border-radius: 50% 50% 0 0;
+}
+.palette-btn.answered {
+  @apply bg-emerald-600 text-white hover:bg-emerald-700;
+  border-radius: 0 0 50% 50%;
+}
+.palette-btn.marked {
+  @apply bg-purple-600 text-white hover:bg-purple-700;
+  border-radius: 50%;
+}
+.palette-btn.answered-marked {
+  @apply bg-purple-600 text-white relative hover:bg-purple-700;
+  border-radius: 50%;
+}
+.palette-btn.answered-marked::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  width: 7px;
+  height: 7px;
+  background-color: #10b981;
+  border-radius: 50%;
+  border: 1px solid white;
+}
+
+/* Custom Keyframe Animations for Modern Visuals */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.06); }
+}
+
+@keyframes shimmer-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 5s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 3.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-slide 3s infinite linear;
+}
+
+/* Mysterious Cyber-Obsidian & Electric Mint Matrix Theme */
+.bg-grid-cyber {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 245, 160, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 245, 160, 0.04) 1px, transparent 1px);
+}
+
+.neon-border-mint {
+  border: 1px solid rgba(0, 245, 160, 0.35);
+  box-shadow: 0 0 25px -4px rgba(0, 245, 160, 0.25);
+}
+
+.neon-border-purple {
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 25px -4px rgba(168, 85, 247, 0.25);
+}
+
+.text-gradient-aurora {
+  background: linear-gradient(135deg, #00f5a0 0%, #00d9f5 50%, #b388ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #ffe066 0%, #ff922b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-glass-dark {
+  background: rgba(8, 10, 16, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+/* Eye-Pleasing Soft Celestial & Flight Atmosphere Palette */
+.text-gradient-sky {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-amber {
+  background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-ocean {
+  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Flight Path & Nature Atmospheric Animations */
+@keyframes plane-soar {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  50% { transform: translate(12px, -18px) rotate(-3deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes wind-drift {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes altitude-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.8)); }
+}
+
+.animate-soar {
+  animation: plane-soar 4.5s ease-in-out infinite;
+}
+
+.animate-wind {
+  animation: wind-drift 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-altitude-glow {
+  animation: altitude-glow 3s ease-in-out infinite;
+}
+
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: cursor-blink 0.8s infinite;
+}
+
+@keyframes radar-sweep-360 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-radar {
+  animation: radar-sweep-360 10s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse-slow {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 45s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 60s linear infinite;
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3.5s ease-in-out infinite;
+}
+
+@keyframes aurora-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-aurora {
+  animation: aurora-drift 12s ease-in-out infinite;
+}
+
+/* LeetCode Clean Color Tokens */
+.text-lc-easy {
+  color: #00b8a3;
+}
+.bg-lc-easy-subtle {
+  background-color: rgba(0, 184, 163, 0.12);
+}
+.text-lc-medium {
+  color: #ffc01e;
+}
+.bg-lc-medium-subtle {
+  background-color: rgba(255, 192, 30, 0.12);
+}
+.text-lc-hard {
+  color: #ff375f;
+}
+.bg-lc-hard-subtle {
+  background-color: rgba(255, 55, 95, 0.12);
+}
+.bg-lc-dark {
+  background-color: #1a1a1a;
+}
+.bg-lc-dark-layer {
+  background-color: #262626;
+}
+.border-lc-dark {
+  border-color: #383838;
+}
+
+
+
+
+

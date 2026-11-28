@@ -1,0 +1,15 @@
+{
+  "name": "gate-portal-mern",
+  "version": "1.0.0",
+  "description": "Comprehensive GATE Question Portal (2000-2026) with Practice, Custom Tests, Instant Solutions, and Test Analytics",
+  "scripts": {
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "seed": "cd server && npm run seed",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
